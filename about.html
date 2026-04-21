@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harald Pankowski – Pankowski Strategic Advisory</title>
+<link rel="icon" type="image/png" href="favicon_pankowski1.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0b1f3a;
+  --gold: #c6a75e;
+  --off: #f7f5f0;
+  --off2: #d6d3cd;
+
+  --img-portrait: url('portrait.jpg');
+  --logo: url('logo_white_transparent.png');
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--off);
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAVIGATION */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 50px 60px;
+  background: rgba(11, 31, 58, .98);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  width: 300px;
+  height: 75px;
+  background-image: var(--logo);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: left center;
+  text-decoration: none;
+  display: block;
+}
+
+.nav-back {
+  color: var(--off2);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-back:hover { color: var(--gold); }
+
+.nav-back::before {
+  content: '←';
+  font-size: 15px;
+}
+
+/* PORTRAIT HERO */
+.portrait-hero {
+  padding-top: 175px; /* height of nav */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 90vh;
+}
+
+.portrait-side {
+  background-image: var(--img-portrait);
+  background-size: cover;
+  background-position: center top;
+  min-height: 80vh;
+}
+
+.portrait-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 80px 80px 80px;
+  background: var(--navy);
+}
+
+.portrait-text .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+.portrait-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 30px 0;
+}
+
+.rule { width: 60px; height: 1px; background: var(--gold); margin: 0 0 30px 0; }
+
+.portrait-text .tagline {
+  color: var(--off2);
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* SECTIONS */
+.section { padding: 120px 40px; max-width: 1200px; margin: 0 auto; }
+.narrow { max-width: 750px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  line-height: 1.3;
+  margin-bottom: 30px;
+  font-weight: 400;
+}
+
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+p {
+  color: var(--off2);
+  font-size: 18px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.rule-section { width: 60px; height: 1px; background: var(--gold); margin: 30px 0; }
+
+/* DIVIDER */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(198, 167, 94, 0.15);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TIMELINE */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.timeline-year {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding-top: 4px;
+}
+
+.timeline-content h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0 0 8px 0;
+  color: var(--off);
+}
+
+.timeline-content p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* VALUES */
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin-top: 20px;
+}
+
+.value-item h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--off);
+  margin: 0 0 12px 0;
+}
+
+.value-item p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* QUOTE BLOCK */
+.quote-block {
+  padding: 100px 40px;
+  background: #081629;
+  border-top: 1px solid rgba(198, 167, 94, 0.15);
+  border-bottom: 1px solid rgba(198, 167, 94, 0.15);
+}
+
+.quote-block blockquote {
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--off);
+  text-align: center;
+  font-weight: 400;
+}
+
+.quote-block blockquote::before {
+  content: '"';
+  color: var(--gold);
+  font-size: 80px;
+  line-height: 0;
+  vertical-align: -0.4em;
+  margin-right: 10px;
+  font-style: normal;
+}
+
+/* FOOTER */
+.footer {
+  padding: 100px 60px;
+  background: #081629;
+  border-top: 1px solid rgba(198, 167, 94, 0.2);
+}
+
+.footer-contact {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-contact h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.footer-contact a {
+  color: var(--off);
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+.footer-contact a:hover { color: var(--gold); }
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .nav { padding: 20px 40px; }
+  .nav-logo { width: 220px; height: 55px; }
+
+  .portrait-hero {
+    grid-template-columns: 1fr;
+    padding-top: 100px;
+  }
+
+  .portrait-side { min-height: 55vw; }
+
+  .portrait-text {
+    padding: 50px 30px;
+  }
+
+  .portrait-text h1 { font-size: 36px; }
+
+  .split { grid-template-columns: 1fr; gap: 40px; }
+  .values-grid { grid-template-columns: 1fr; gap: 35px; }
+  .timeline-item { grid-template-columns: 80px 1fr; gap: 20px; }
+  h2 { font-size: 32px; }
+  .quote-block blockquote { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <a href="index.html" class="nav-logo"></a>
+  <a href="index.html" class="nav-back">Back</a>
+</div>
+
+<!-- PORTRAIT HERO -->
+<div class="portrait-hero">
+  <div class="portrait-side"></div>
+  <div class="portrait-text">
+    <div class="eyebrow">Profile</div>
+    <h1>Harald<br>Pankowski</h1>
+    <div class="rule"></div>
+    <p class="tagline">
+      Former Executive Board Member.<br>
+      Strategic Advisor at board level.<br>
+      Based in Dubai.
+    </p>
+  </div>
+</div>
+
+<!-- BIOGRAPHY -->
+<section class="section">
+  <div class="split">
+    <div>
+      <h2>Biography</h2>
+      <div class="rule-section"></div>
+      <p>
+        [Placeholder – hier folgt ein einleitender Text zur Person und zum beruflichen Werdegang von Harald Pankowski. Dieser Absatz skizziert den Gesamtbogen: Herkunft, prägender Hintergrund, Weg in die Führungsebene.]
+      </p>
+      <br>
+      <p>
+        [Placeholder – zweiter Absatz: Schwerpunkte der Karriere, besondere Stationen, geographische Reichweite der Tätigkeiten zwischen Europa und dem Golf.]
+      </p>
+    </div>
+    <div>
+      <h3>Career</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Since [Year]</div>
+          <div class="timeline-content">
+            <h4>Pankowski Strategic Advisory</h4>
+            <p>Independent advisor to owners and boards. Based in Dubai, focused on Gulf–Europe transactions and leadership.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">[Year – Year]</div>
+          <div class="timeline-content">
+            <h4>[Position], [Institution]</h4>
+            <p>[Placeholder – Beschreibung der Vorstandstätigkeit bei dem führenden europäischen Finanzinstitut. P&L-Verantwortung, Teamgröße, strategische Schwerpunkte.]</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">[Year – Year]</div>
+          <div class="timeline-content">
+            <h4>[Position], [Institution]</h4>
+            <p>[Placeholder – weitere Station.]</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">[Year – Year]</div>
+          <div class="timeline-content">
+            <h4>[Education / Early Career]</h4>
+            <p>[Placeholder – Ausbildung, Studium, erste berufliche Jahre.]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUOTE -->
+<div class="quote-block">
+  <blockquote>
+    [Placeholder – ein prägnantes Zitat von Harald Pankowski, das seine Haltung und Überzeugungen als Berater zusammenfasst.]
+  </blockquote>
+</div>
+
+<!-- VALUES -->
+<section class="section">
+  <h2>Values & Approach</h2>
+  <div class="rule-section"></div>
+  <p style="max-width: 650px; margin-bottom: 60px;">
+    [Placeholder – ein einleitender Satz, der den Rahmen für die folgenden Werte setzt und beschreibt, was Harald Pankowskis Beratungsansatz grundlegend von anderen unterscheidet.]
+  </p>
+  <div class="values-grid">
+    <div class="value-item">
+      <h4>Integrity as a Bond</h4>
+      <p>[Placeholder – zwei bis drei Sätze, die beschreiben, was Integrität im Kontext dieser Beratung konkret bedeutet: keine Kompromisse, klare Haltung gegenüber Mandanten.]</p>
+    </div>
+    <div class="value-item">
+      <h4>Responsibility over Recommendations</h4>
+      <p>[Placeholder – wie Harald Pankowski Verantwortung versteht: nicht nur Empfehlungen aussprechen, sondern deren Umsetzung aktiv begleiten.]</p>
+    </div>
+    <div class="value-item">
+      <h4>Uncompromising Discretion</h4>
+      <p>[Placeholder – was absolute Diskretion in der Praxis bedeutet: kein öffentliches Profiling von Mandanten, keine Referenzlisten, vollständige Vertraulichkeit.]</p>
+    </div>
+    <div class="value-item">
+      <h4>Substance over Presentation</h4>
+      <p>[Placeholder – Fokus auf echte Wirkung statt auf Außendarstellung: wie dieser Grundsatz die Art der Zusammenarbeit und die Kommunikation mit Boards prägt.]</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLOSING -->
+<section class="section narrow">
+  <h2>A limited number of mandates.</h2>
+  <div class="rule-section"></div>
+  <p>Long-term. Personal. Private.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-contact">
+    <h3>Contact</h3>
+    <a href="mailto:office@pankowski-advisory.com">office@pankowski-advisory.com</a>
+    <a href="tel:+971000000000">+971 (0) 000 000 000</a>
+    <a href="https://www.linkedin.com/in/harald-pankowski/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
